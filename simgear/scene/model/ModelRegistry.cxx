@@ -1023,14 +1023,12 @@ struct OSGOptimizePolicy : public OptimizeModelPolicy {
 struct OSGProcessPolicy {
     OSGProcessPolicy(const string& extension) {}
     Node* process(Node* node, const string& filename,
-        const Options* opt)
+                  const Options* opt)
     {
-
         // The osgTerrain::Terrain node is still structurally intact here,
         // before OSGOptimizePolicy runs and FLATTEN_STATIC_TRANSFORMS
         // potentially eliminates it.
         if (filename.find(ModelRegistry::WS30_PREFIX) != string::npos) {
-
             // Remove any existing Techniques so that the prototype we set below will propagate
             // down the terrain tree.
             CleanTechniqueVisitor cleanTechnique;
@@ -1058,7 +1056,8 @@ struct OSGProcessPolicy {
                     const string& _filename;
 
                     TerrainTileInitVisitor(osg::ref_ptr<simgear::SGReaderWriterOptions> sgopt, const string& filename) : osg::NodeVisitor(TRAVERSE_ALL_CHILDREN), _sgopt(sgopt), _filename(filename) {}
-                    void apply(osg::Node& node) override {
+                    void apply(osg::Node& node) override
+                    {
                         osgTerrain::TerrainTile* tile =
                             dynamic_cast<osgTerrain::TerrainTile*>(&node);
                         if (tile) {
@@ -1085,9 +1084,9 @@ struct OSGProcessPolicy {
             return node;
         } else {
             Matrix m(1, 0, 0, 0,
-                0, 0, 1, 0,
-                0, -1, 0, 0,
-                0, 0, 0, 1);
+                     0, 0, 1, 0,
+                     0, -1, 0, 0,
+                     0, 0, 0, 1);
             // XXX Does there need to be a Group node here to trick the
             // optimizer into optimizing the static transform?
             osg::Group* root = new Group;
@@ -1133,9 +1132,9 @@ typedef ModelRegistryCallback<IVEProcessPolicy, DefaultCachePolicy,
     IVECallback;
 
 typedef ModelRegistryCallback<OSGProcessPolicy, NoCachePolicy,
-    OSGOptimizePolicy,
-    ArchiveSubstitutePolicy,
-    BuildLeafBVHPolicy>
+                              OSGOptimizePolicy,
+                              ArchiveSubstitutePolicy,
+                              BuildLeafBVHPolicy>
     OSGCallback;
 
 namespace {

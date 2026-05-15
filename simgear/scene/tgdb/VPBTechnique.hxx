@@ -56,7 +56,7 @@ class VPBTechnique : public TerrainTechnique
         virtual SGSphered computeBoundingSphere() const;
 
         virtual void cleanSceneGraph();
-        osg::ref_ptr<BufferData> getCurrentBufferData() {return _currentBufferData;}
+        osg::ref_ptr<BufferData> getCurrentBufferData() { return _currentBufferData; }
 
         void setFilterBias(float filterBias);
         float getFilterBias() const { return _filterBias; }

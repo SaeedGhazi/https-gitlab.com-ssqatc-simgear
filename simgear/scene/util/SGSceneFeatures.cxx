@@ -22,21 +22,20 @@
 
 #include <simgear/structure/SGSharedPtr.hxx>
 
-SGSceneFeatures::SGSceneFeatures() :
-  _textureCompression(UseARBCompression),
-  _MaxTextureSize(4096),
-  _TextureCacheCompressionActive(true),
-  _TextureCacheCompressionActiveTransparent(true),
-  _TextureCacheActive(false),
-  _shaderLights(true),
-  _pointSpriteLights(true),
-  _triangleDirectionalLights(true),
-  _distanceAttenuationLights(true),
-  _textureFilter(1),
-  _VPBActive(true),
-  _VPBConstraintGap(1.0),
-  _VPBSampleRatio(1.0),
-  _VPBVerticalScale(1.0)
+SGSceneFeatures::SGSceneFeatures() : _textureCompression(UseARBCompression),
+                                     _MaxTextureSize(4096),
+                                     _TextureCacheCompressionActive(true),
+                                     _TextureCacheCompressionActiveTransparent(true),
+                                     _TextureCacheActive(false),
+                                     _shaderLights(true),
+                                     _pointSpriteLights(true),
+                                     _triangleDirectionalLights(true),
+                                     _distanceAttenuationLights(true),
+                                     _textureFilter(1),
+                                     _VPBActive(true),
+                                     _VPBConstraintGap(1.0),
+                                     _VPBSampleRatio(1.0),
+                                     _VPBVerticalScale(1.0)
 {
 }
 

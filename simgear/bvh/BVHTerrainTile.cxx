@@ -5,9 +5,9 @@
 #  include <simgear_config.h>
 #endif
 
-#include "BVHTerrainTile.hxx"
 #include "BVHLineSegmentVisitor.hxx"
 #include "BVHSubTreeCollector.hxx"
+#include "BVHTerrainTile.hxx"
 #include "simgear/scene/tgdb/VPBTechnique.hxx"
 #include <simgear/scene/util/SGReaderWriterOptions.hxx>
 
@@ -62,5 +62,6 @@ SGSphered BVHTerrainTile::computeBoundingSphere() const {
         }
         return technique->computeBoundingSphere();
     }
-    return BVHGroup::computeBoundingSphere();}
+    return BVHGroup::computeBoundingSphere();
+}
 }

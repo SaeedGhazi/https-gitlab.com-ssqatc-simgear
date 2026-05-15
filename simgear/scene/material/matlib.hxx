@@ -80,7 +80,7 @@ private:
     std::unique_ptr<MatLibPrivate> d;
 
     // associative array of materials
-    typedef std::vector< SGSharedPtr<SGMaterial> > material_list;
+    typedef std::vector<SGSharedPtr<SGMaterial>> material_list;
     typedef material_list::iterator material_list_iterator;
 
     typedef std::map < std::string,  material_list> material_map;

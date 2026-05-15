@@ -461,19 +461,21 @@ void VPBTechnique::VertexNormalGenerator::populateCenter(osgTerrain::Layer* elev
         // Share the lock on the mutex at this scope to avoid continually checking for the lock within the inner loop
         const std::lock_guard<std::shared_mutex> lock_shared(VPBTechnique::_seaLandclassesMutex); // Lock the _seaLandclasses for this scope
 
-        for(int j=0; j<_numRows; ++j) {
-            for(int i=0; i<_numColumns; ++i) {
-                osg::Vec3d ndc( ((double)i)/(double)(_numColumns-1), ((double)j)/(double)(_numRows-1), 0.0);
+        for (int j = 0; j < _numRows; ++j) {
+            for (int i = 0; i < _numColumns; ++i) {
+                osg::Vec3d ndc(((double)i) / (double)(_numColumns - 1), ((double)j) / (double)(_numRows - 1), 0.0);
 
                 bool validValue = true;
 
                 if (elevationLayer) {
                     float value = 0.0f;
-                    if (sampled) validValue = elevationLayer->getInterpolatedValidValue(ndc.x(), ndc.y(), value);
-                    else validValue = elevationLayer->getValidValue(i,j,value);
+                    if (sampled)
+                        validValue = elevationLayer->getInterpolatedValidValue(ndc.x(), ndc.y(), value);
+                    else
+                        validValue = elevationLayer->getValidValue(i, j, value);
 
                     if (validValue) {
-                        ndc.z() = value*_scaleHeight;
+                        ndc.z() = value * _scaleHeight;
                     } else {
                         SG_LOG(SG_TERRAIN, SG_ALERT, "Invalid elevation value found " << elevationLayer->getName());
                     }
@@ -482,7 +484,7 @@ void VPBTechnique::VertexNormalGenerator::populateCenter(osgTerrain::Layer* elev
                 // Check against the sea.
                 if (landclassImage) {
                     osg::Vec4d c = landclassImage->getColor(osg::Vec2d(ndc.x(), ndc.y()));
-                    int lc = (int) std::abs(std::round(c.x() * 255.0));
+                    int lc = (int)std::abs(std::round(c.x() * 255.0));
                     if (VPBTechnique::_seaLandclasses.contains(lc)) {
                         ndc.z() = _useTessellation ? 0.0 : -10.0;
                         _hasSea = true;
@@ -499,7 +501,7 @@ void VPBTechnique::VertexNormalGenerator::populateCenter(osgTerrain::Layer* elev
                         if ((row > -1) && (row < _numRows) &&
                             (col > -1) && (col < _numColumns) &&
                             (ndc.z() > _elevationConstraints[row * _numColumns + col])) {
-                                ndc.z() = _elevationConstraints[row * _numColumns + col];
+                            ndc.z() = _elevationConstraints[row * _numColumns + col];
                         }
                     }
                 }
@@ -508,11 +510,12 @@ void VPBTechnique::VertexNormalGenerator::populateCenter(osgTerrain::Layer* elev
                     // compute the model coordinates
                     setVertex(i, j, convertLocalToModel(ndc));
                     texcoords0->push_back(osg::Vec2(ndc.x(), ndc.y()));
-                    texcoords1->push_back(osg::Vec2(2.0 * std::fabs((ndc.x() + (double) tileID.x) / dim - 0.5), 2.0 * std::fabs((ndc.y() + (double) tileID.y) / dim - 0.5)));
+                    texcoords1->push_back(osg::Vec2(2.0 * std::fabs((ndc.x() + (double)tileID.x) / dim - 0.5), 2.0 * std::fabs((ndc.y() + (double)tileID.y) / dim - 0.5)));
 
                 } else {
                     // compute the model coordinates and the local normal
-                    osg::Vec3d ndc_up = ndc; ndc_up.z() += 1.0;
+                    osg::Vec3d ndc_up = ndc;
+                    ndc_up.z() += 1.0;
                     osg::Vec3d model = convertLocalToModel(ndc);
                     osg::Vec3d model_up = convertLocalToModel(ndc_up);
                     model_up = model_up - model;
@@ -582,7 +585,7 @@ void VPBTechnique::VertexNormalGenerator::populateLeftBoundary(osgTerrain::Layer
             if (landclassImage)
             {
                 osg::Vec4d c = landclassImage->getColor(osg::Vec2d(ndc.x(), ndc.y()));
-                int lc = (int) std::abs(std::round(c.x() * 255.0));
+                int lc = (int)std::abs(std::round(c.x() * 255.0));
                 if (VPBTechnique::_seaLandclasses.contains(lc)) {
                     ndc.set(ndc.x(), ndc.y(), 0.0f);
                     _hasSea = true;
@@ -2313,13 +2316,10 @@ void VPBTechnique::traverse(osg::NodeVisitor& nv)
 {
     if (!_terrainTile) return;
 
-    if (nv.getVisitorType() == osg::NodeVisitor::UPDATE_VISITOR)
-    {
+    if (nv.getVisitorType() == osg::NodeVisitor::UPDATE_VISITOR) {
         update(nv);
         return;
-    }
-    else if (nv.getVisitorType() == osg::NodeVisitor::CULL_VISITOR)
-    {
+    } else if (nv.getVisitorType() == osg::NodeVisitor::CULL_VISITOR) {
         cull(nv);
         return;
     }
@@ -2486,7 +2486,8 @@ void VPBTechnique::buildBVHGeometry(osg::Geode* geode) const
     osgTerrain::Layer* colorLayer = _terrainTile->getColorLayer(0);
     osg::Image* landclassImage = colorLayer ? colorLayer->getImage() : nullptr;
 
-    unsigned int numRows = elevationLayer->getNumRows();;
+    unsigned int numRows = elevationLayer->getNumRows();
+    ;
     unsigned int numCols = elevationLayer->getNumColumns();
 
     double scaleHeight = SGSceneFeatures::instance()->getVPBVerticalScale();
@@ -2496,13 +2497,12 @@ void VPBTechnique::buildBVHGeometry(osg::Geode* geode) const
     unsigned int minimumNumColumns = 16u;
     unsigned int minimumNumRows = 16u;
 
-    if ((sampleRatio!=1.0f) && (numCols>minimumNumColumns) && (numRows>minimumNumRows))
-    {
+    if ((sampleRatio != 1.0f) && (numCols > minimumNumColumns) && (numRows > minimumNumRows)) {
         unsigned int originalNumColumns = numCols;
         unsigned int originalNumRows = numRows;
 
-        numCols = std::max((unsigned int) (float(originalNumColumns)*sqrtf(sampleRatio)), minimumNumColumns);
-        numRows = std::max((unsigned int) (float(originalNumRows)*sqrtf(sampleRatio)),minimumNumRows);
+        numCols = std::max((unsigned int)(float(originalNumColumns) * sqrtf(sampleRatio)), minimumNumColumns);
+        numRows = std::max((unsigned int)(float(originalNumRows) * sqrtf(sampleRatio)), minimumNumRows);
     }
 
     bool sampled = elevationLayer &&
@@ -2537,8 +2537,8 @@ void VPBTechnique::buildBVHGeometry(osg::Geode* geode) const
         for (unsigned int j = 0; j < numRows; ++j) {
             for (unsigned int i = 0; i < numCols; ++i) {
                 osg::Vec3d ndc((double)i / (double)(numCols - 1),
-                            (double)j / (double)(numRows - 1),
-                            0.0);
+                               (double)j / (double)(numRows - 1),
+                               0.0);
 
                 // Read elevation - same logic as populateCenter
                 float value = 0.0f;
@@ -2554,7 +2554,7 @@ void VPBTechnique::buildBVHGeometry(osg::Geode* geode) const
                 // Sea check
                 if (landclassImage) {
                     osg::Vec4d c = landclassImage->getColor(osg::Vec2d(ndc.x(), ndc.y()));
-                    int lc = (int) std::abs(std::round(c.x() * 255.0));
+                    int lc = (int)std::abs(std::round(c.x() * 255.0));
                     if (_seaLandclasses.contains(lc)) {
                         ndc.z() = -10.0;
                         hasSea = true;
@@ -2566,10 +2566,10 @@ void VPBTechnique::buildBVHGeometry(osg::Geode* geode) const
                     for (int ii = -1; ii < 2; ++ii) {
                         int row = j + jj;
                         int col = i + ii;
-                        if (row > -1 && row < (int) numRows &&
-                            col > -1 && col < (int) numCols &&
-                            ndc.z() > elevationConstraints[row * (int) numCols + col])
-                            ndc.z() = elevationConstraints[row * (int) numCols + col];
+                        if (row > -1 && row < (int)numRows &&
+                            col > -1 && col < (int)numCols &&
+                            ndc.z() > elevationConstraints[row * (int)numCols + col])
+                            ndc.z() = elevationConstraints[row * (int)numCols + col];
                     }
                 }
 
@@ -2610,9 +2610,9 @@ void VPBTechnique::buildBVHGeometry(osg::Geode* geode) const
         osg::ref_ptr<osg::Vec3Array> seaVertices = new osg::Vec3Array;
         vertices->reserve(numRows * numCols);
 
-        for(unsigned int j=0; j< numRows; ++j) {
-            for(unsigned int i=0; i< numCols; ++i) {
-                osg::Vec3d ndc( ((double)i)/(double)( numCols-1), ((double)j)/(double)(numRows-1), 0.0);
+        for (unsigned int j = 0; j < numRows; ++j) {
+            for (unsigned int i = 0; i < numCols; ++i) {
+                osg::Vec3d ndc(((double)i) / (double)(numCols - 1), ((double)j) / (double)(numRows - 1), 0.0);
 
                 // Convert directly to ECEF - no ZUpRotation
                 osg::Vec3d model;
