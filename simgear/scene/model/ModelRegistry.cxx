@@ -1063,14 +1063,6 @@ struct OSGProcessPolicy {
                         if (tile) {
                             tile->setTerrainTechnique(new VPBTechnique(_sgopt, _filename));
                             tile->getTerrainTechnique()->init(osgTerrain::TerrainTile::ALL_DIRTY, false);
-
-                            VPBTechnique* vpb = dynamic_cast<VPBTechnique*>(tile->getTerrainTechnique());
-                            if (vpb && vpb->getCurrentBufferData()) {
-                                osg::Geode* plainGeode = new osg::Geode();
-                                vpb->buildBVHGeometry(plainGeode);
-                                if (plainGeode->getNumDrawables() > 0)
-                                    tile->osg::Group::addChild(plainGeode);
-                            }
                         } else {
                             traverse(node);
                         }
