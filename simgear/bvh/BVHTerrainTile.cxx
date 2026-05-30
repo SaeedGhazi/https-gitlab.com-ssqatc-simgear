@@ -53,7 +53,7 @@ void BVHTerrainTile::accept(BVHVisitor& visitor)
 SGSphered BVHTerrainTile::computeBoundingSphere() const {
     simgear::VPBTechnique* technique = dynamic_cast<simgear::VPBTechnique*>(_tile->getTerrainTechnique());
     if (technique) {
-        const SGReaderWriterOptions* sgopt = dynamic_cast<const SGReaderWriterOptions*>(technique->getOptions());
+        const SGReaderWriterOptions* sgopt = technique->getOptions();
         if (sgopt && sgopt->getPluginStringData("SimGear::FGElev") == "true") {
             // In fgelev, BVH is in centred coordinate space established by
             // BVHPageNodeOSG::_NodeVisitor::setCenter() - compute sphere
